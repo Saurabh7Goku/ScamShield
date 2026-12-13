@@ -89,7 +89,12 @@ docker compose up --build
 ## Model
 
 The model is `unsloth/Qwen3.5-9B-GGUF`. The weights file is `Qwen3.5-9B-Q4_K_M.gguf` (5.7 GB), plus `mmproj-F16.gguf` (0.9 GB) for reading screenshots.
-It uses about 7 GB of VRAM with an 8K context. Measured on an RTX 5050 Laptop GPU: 4–10 seconds per analysis.
+It uses about 7.2 GB of VRAM and about 1.7 GB of system RAM with an 8K context. Measured on an RTX 5050 Laptop GPU (8 GB) with 24 GB RAM: 7–16 seconds per text check, about 17 seconds for a photo of a letter.
+
+Memory tuning (see the comments in `llm/start-llm.ps1`):
+- `--load-mode none` stops Windows keeping a 4–5 GB memory-mapped copy of the model in RAM while it runs on the GPU. This alone cut llama-server's RAM use from about 8 GB to 1.7 GB, with no change in speed.
+- `--cache-ram 512` caps llama.cpp's prompt cache in RAM, which defaults to 8 GB.
+- Need VRAM for something else? Run `llm\start-llm.ps1 -LowVram` to move the vision encoder to system RAM. That frees about 1.4 GB of VRAM, but photo checks take about 47 seconds instead of 9.
 
 ## Report fraud
 
