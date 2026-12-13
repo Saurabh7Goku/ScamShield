@@ -1,0 +1,26 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Node / Next.js
+node_modules/
+.next/
+out/
+next-env.d.ts
+
+# Secrets
+.env
+.env.*
+!.env.example
+
+# Local LLM binaries and model weights (multi-GB, never commit)
+llm/bin/
+llm/models/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

@@ -1,0 +1,10 @@
+fastapi>=0.168
+uvicorn[standard]
+python-multipart
+anthropic>=2.20
+pypdf
+httpx
+beautifulsoup4
+pillow
+pytest
+fpdf2
