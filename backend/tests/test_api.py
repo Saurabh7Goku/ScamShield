@@ -1,0 +1,54 @@
+import pytest
+from fastapi.testclient import TestClient
+
+import app.main as main
+
+
+@pytest.fixture(autouse=True)
+def no_ai(monkeypatch):
+    monkeypatch.setattr(main, "analyze_text", lambda t: None)
+
+
+@pytest.fixture
+def client():
+    return TestClient(main.app)
+
+
+def test_text_scam_is_high(client):
+    r = client.post("/api/analyze", data={"text": "Pay Rs 1500 registration fee via UPI. No interview needed."})
+    assert r.status_code == 200 and r.json()["level"] == "high" and r.json()["ai_used"] is False
+
+
+def test_no_input_is_400(client):
+    r = client.post("/api/analyze", data={"text": "   "})
+    assert r.status_code == 400 and "Provide" in r.json()["detail"]
+
+
+def test_two_inputs_is_400(client):
+    r = client.post("/api/analyze", data={"text": "hi", "url": "https://example.com"})
+    assert r.status_code == 400
+
+
+def test_bad_file_type_is_400(client):
+    r = client.post("/api/analyze", files={"file": ("a.exe", b"MZ", "application/octet-stream")})
+    assert r.status_code == 400
+
+
+def test_long_text_flags_truncated(client):
+    r = client.post("/api/analyze", data={"text": "word " * 5000})
+    assert r.json()["truncated"] is True
+
+
+def test_samples_listed(client):
+    assert {s["id"] for s in client.get("/api/samples").json()} == {"obvious_scam", "subtle_scam", "genuine_offer"}
+
+
+@pytest.mark.parametrize("sid,check", [
+    ("obvious_scam", lambda r: r["level"] == "high"),
+    ("subtle_scam", lambda r: r["score"] >= 30),
+    ("genuine_offer", lambda r: r["level"] == "low"),
+])
+def test_samples_rules_only(client, sid, check):
+    text = next(s["text"] for s in client.get("/api/samples").json() if s["id"] == sid)
+    r = client.post("/api/analyze", data={"text": text}).json()
+    assert check(r), r
