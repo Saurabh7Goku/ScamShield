@@ -31,6 +31,18 @@ def test_missing_quote_has_no_offsets():
     assert r.indicators[0].start is None
 
 
+def test_ai_flag_on_same_text_as_rule_is_dropped():
+    t = "Please pay the registration fee now. Also the office address is fake."
+    r = build_report(t, "text", run_rules(t), verdict(80, quote="pay the registration fee"), False)
+    assert [i.source for i in r.indicators] == ["rule"]
+
+
+def test_ai_flag_elsewhere_is_kept():
+    t = "Please pay the registration fee now. Also the office address is fake."
+    r = build_report(t, "text", run_rules(t), verdict(80, quote="office address is fake"), False)
+    assert sorted(i.source for i in r.indicators) == ["ai", "rule"]
+
+
 def test_quote_offsets_case_insensitive():
     assert locate_quote("Please PAY NOW today", "pay now") == (7, 14)
 

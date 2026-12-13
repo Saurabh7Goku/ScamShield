@@ -54,8 +54,11 @@ def build_report(text: str, input_type: InputType, rule_hits: list[Indicator], a
         ai_risk = max(0, min(100, ai.risk_score))
         score = round(0.5 * r_score + 0.5 * ai_risk)
         summary = ai.summary
+        rule_spans = [(h.start, h.end) for h in rule_hits if h.start is not None]
         for i, ind in enumerate(ai.indicators):
             span = locate_quote(text, ind.quote)
+            if span and any(s < span[1] and span[0] < e for s, e in rule_spans):
+                continue  # the AI is pointing at text a rule already flagged: don't list it twice
             indicators.append(Indicator(id=f"ai_{i}", title=ind.title, severity=ind.severity,
                                         explanation=ind.explanation, evidence=ind.quote,
                                         start=span[0] if span else None, end=span[1] if span else None,

@@ -1,0 +1,67 @@
+@import "tailwindcss";
+
+/* Palette: an inspection desk. Cool grey-blue desk, white paper, navy ink,
+   highlighter yellow for caution, rubber-stamp red for danger. */
+@theme {
+  --color-desk: #dde3ea;
+  --color-desk-deep: #c9d2dc;
+  --color-paper: #ffffff;
+  --color-ink: #1d2433;
+  --color-ink-soft: #4a5568;
+  --color-stamp: #c8102e;
+  --color-marker: #ffd43b;
+  --color-marker-pink: #ff8fab;
+  --color-caution: #d9770b;
+  --color-safe: #1f8a5b;
+
+  --font-sans: var(--font-archivo), system-ui, sans-serif;
+  --font-letter: var(--font-courier), "Courier New", monospace;
+}
+
+body {
+  background: var(--color-desk);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+}
+
+.display {
+  font-stretch: 125%;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+/* Highlighter strokes: a slightly uneven band rather than a flat box. */
+.mark-critical,
+.mark-high,
+.mark-medium,
+.mark-low {
+  padding: 0.05em 0.15em;
+  border-radius: 0.2em 0.5em 0.25em 0.45em;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+  cursor: help;
+}
+.mark-critical { background: color-mix(in srgb, var(--color-marker-pink) 75%, transparent); }
+.mark-high { background: color-mix(in srgb, var(--color-marker-pink) 45%, transparent); }
+.mark-medium { background: color-mix(in srgb, var(--color-marker) 80%, transparent); }
+.mark-low { background: color-mix(in srgb, var(--color-marker) 45%, transparent); }
+
+/* The one orchestrated moment: the verdict stamp lands on the sheet. */
+@keyframes stamp-in {
+  0% { opacity: 0; transform: rotate(-14deg) scale(1.8); }
+  60% { opacity: 1; transform: rotate(-9deg) scale(0.94); }
+  100% { opacity: 1; transform: rotate(-9deg) scale(1); }
+}
+.stamp {
+  animation: stamp-in 380ms cubic-bezier(0.2, 0.9, 0.3, 1.2) both;
+  transform: rotate(-9deg);
+  mix-blend-mode: multiply;
+}
+@media (prefers-reduced-motion: reduce) {
+  .stamp { animation: none; }
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-ink);
+  outline-offset: 2px;
+}

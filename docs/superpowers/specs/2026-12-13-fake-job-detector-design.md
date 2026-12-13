@@ -58,6 +58,17 @@ It is also honest: a genuine offer scores low, so the tool does not flag everyth
 All LLM calls live in one file, `app/llm.py`, so switching providers means changing only that file.
 Credentials come from `ant auth login` or `ANTHROPIC_API_KEY`.
 
+### Stack update (decided by Saurabh, 13 Dec)
+
+The approaches above were the first proposal. This is what was actually built:
+
+- **Frontend:** Next.js 16 with Tailwind 4, in `frontend/`.
+- **Backend:** FastAPI, in `backend/`.
+- **Primary AI:** a local LLM, **Qwen3.5-9B Q4_K_M plus `mmproj-F16`** for vision, running on **llama.cpp** on the RTX 5050 (8 GB VRAM).
+  It uses about 7 GB of VRAM and takes 4–10 s per analysis. Claude is the optional second provider, and the rules-only result is the last fallback.
+- **Docker:** `docker-compose.yml` is written (llama.cpp `server-cuda` image, api, web).
+  This laptop has no Docker or WSL2, so in development llama.cpp runs natively through `llm/start-llm.ps1`.
+
 ## 4. How it works
 
 ```

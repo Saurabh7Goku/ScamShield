@@ -1,0 +1,44 @@
+# Full stack in Docker: local LLM (llama.cpp, GPU) + FastAPI + Next.js.
+# Needs Docker Desktop with WSL2 + NVIDIA GPU support. Model files go in ./llm/models
+# (run llm/setup-llm.ps1 once, or download the two GGUF files listed in README.md).
+#   docker compose up --build    ->  http://localhost:3000
+services:
+  llm:
+    image: ghcr.io/ggml-org/llama.cpp:server-cuda
+    command: >
+      -m /models/Qwen3.5-9B-Q4_K_M.gguf --mmproj /models/mmproj-F16.gguf
+      --alias qwen3.5-9b -ngl 99 -c 8192 -fa on -np 1 --reasoning off
+      --host 0.0.0.0 --port 8080
+    volumes:
+      - ./llm/models:/models:ro
+    ports:
+      - "8080:8080"
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]
+
+  api:
+    build: ./backend
+    environment:
+      LOCAL_LLM_URL: http://llm:8080
+      LLM_PROVIDERS: local,claude
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+      CORS_ORIGINS: http://localhost:3000,http://127.0.0.1:3000
+    ports:
+      - "8000:8000"
+    depends_on:
+      - llm
+
+  web:
+    build:
+      context: ./frontend
+      args:
+        NEXT_PUBLIC_API_URL: http://localhost:8000
+    ports:
+      - "3000:3000"
+    depends_on:
+      - api
