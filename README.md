@@ -51,7 +51,7 @@ python -m venv .venv
 .venv\Scripts\uvicorn app.main:app --reload --port 8000
 ```
 
-**3. Web app.** It runs at http://localhost:3000.
+**3. Web app.** It runs at http://localhost:3000: the home page is a scroll-through story of the problem and the solution, and the checker itself is at http://localhost:3000/check.
 
 ```powershell
 cd frontend
