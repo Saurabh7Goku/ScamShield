@@ -21,7 +21,32 @@ export interface Evidence {
   amounts: string[];
 }
 
+export interface ScoreBreakdown {
+  rule_points: { id: string; title: string; points: number }[];
+  rule_score: number;
+  ai_risk: number | null;
+  rule_weight: number;
+  ai_weight: number;
+  blended: number;
+  critical_floor: number | null;
+  final: number;
+}
+
+export interface ScamType {
+  id: string;
+  name: string;
+  stages: string[];
+  current_stage: number;
+  next_move: string;
+  matched_signals: string[];
+  source: "rules" | "ai" | "rules+ai";
+}
+
 export interface Report {
+  breakdown: ScoreBreakdown | null;
+  scam_type: ScamType | null;
+  ai_reasoning: string[];
+  legit_signals: string[];
   evidence: Evidence;
   claimed_company: string | null;
   complaint: string;

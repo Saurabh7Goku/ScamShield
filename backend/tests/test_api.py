@@ -7,7 +7,7 @@ import app.pipeline as pipeline
 
 @pytest.fixture(autouse=True)
 def no_ai(monkeypatch):
-    monkeypatch.setattr(pipeline, "analyze_text", lambda t: None)
+    monkeypatch.setattr(pipeline, "analyze_text", lambda t, facts="": None)
 
 
 @pytest.fixture
@@ -41,7 +41,7 @@ def test_long_text_flags_truncated(client):
 
 
 def test_samples_listed(client):
-    assert {s["id"] for s in client.get("/api/samples").json()} == {"obvious_scam", "subtle_scam", "genuine_offer"}
+    assert {s["id"] for s in client.get("/api/samples").json()} == {"obvious_scam", "subtle_scam", "no_fee_mule", "no_fee_overseas", "genuine_offer"}
 
 
 def test_report_has_evidence_and_actions(client):
@@ -58,6 +58,8 @@ def test_report_has_evidence_and_actions(client):
     ("obvious_scam", lambda r: r["level"] == "high"),
     ("subtle_scam", lambda r: r["score"] >= 30),
     ("genuine_offer", lambda r: r["level"] == "low"),
+    ("no_fee_mule", lambda r: r["level"] == "high" and r["scam_type"]["id"] == "money_mule"),
+    ("no_fee_overseas", lambda r: r["level"] == "high" and r["scam_type"]["id"] == "overseas_trafficking"),
 ])
 def test_samples_rules_only(client, sid, check):
     text = next(s["text"] for s in client.get("/api/samples").json() if s["id"] == sid)

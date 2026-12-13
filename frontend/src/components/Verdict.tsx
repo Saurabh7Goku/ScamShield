@@ -52,9 +52,9 @@ export function Verdict({ report }: { report: Report }) {
       <p className="mt-2 text-sm text-ink-soft">
         {report.ai_used
           ? report.ai_provider === "local"
-            ? "Checked by 11 red-flag rules and the on-device AI model. Your offer never left this computer."
-            : "Checked by 11 red-flag rules and Claude AI."
-          : "AI model offline: this result comes from the 11 red-flag rules only."}
+            ? "Checked by our red-flag rules and the on-device AI model. Your offer never left this computer."
+            : "Checked by our red-flag rules and Claude AI."
+          : "AI model offline: this result comes from the red-flag rules only."}
       </p>
 
       {flags.length > 0 && (

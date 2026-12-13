@@ -21,7 +21,7 @@ class FakeAPI:
 
 @pytest.fixture(autouse=True)
 def no_ai(monkeypatch):
-    monkeypatch.setattr(pipeline, "analyze_text", lambda t: None)
+    monkeypatch.setattr(pipeline, "analyze_text", lambda t, facts="": None)
 
 
 def msg(text=None, **extra):
@@ -79,3 +79,16 @@ def test_sticker_only_message_is_friendly():
     api = FakeAPI()
     ScamShieldBot(api).handle(msg(sticker={"file_id": "x"}))
     assert "screenshot" in api.sent[-1][1]
+
+
+def test_why_command_explains_score(monkeypatch):
+    from app import pipeline
+    monkeypatch.setattr(pipeline, "analyze_text", lambda text, facts="": None)
+    from app.extract import ExtractedInput
+    from bot.telegram_bot import format_report, format_why
+    r = pipeline.analyze_extracted(ExtractedInput(
+        "Install AnyDesk so our HR can complete onboarding. Receive client payments into your personal bank account "
+        "and transfer the funds to our partner accounts.", "text"))
+    assert "Pattern:" in format_report(r)
+    why = format_why(r)
+    assert "Score arithmetic" in why and f"Final: {r.score}/100" in why and "👉" in why

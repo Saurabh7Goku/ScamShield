@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { ActionKit, ScammerDetails } from "@/components/ActionKit";
 import { InputPanel } from "@/components/InputPanel";
+import { Explain } from "@/components/Explain";
 import { OfferSheet } from "@/components/OfferSheet";
 import { NextSteps, Verdict } from "@/components/Verdict";
 import { analyze, getHealth, getSamples, type AnalyzeInput } from "@/lib/api";
@@ -58,6 +59,7 @@ export default function Home() {
             </p>
           )}
           {report && !loading && <Verdict report={report} />}
+          {report && !loading && <Explain report={report} />}
         </div>
 
         <div className="space-y-6 lg:sticky lg:top-6">

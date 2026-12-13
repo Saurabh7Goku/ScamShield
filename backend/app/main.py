@@ -20,6 +20,8 @@ SAMPLES_DIR = Path(__file__).resolve().parent.parent / "samples"
 SAMPLES = {
     "obvious_scam": "Obvious scam (WhatsApp)",
     "subtle_scam": "Subtle scam (email)",
+    "no_fee_mule": "No fee: bank-account job",
+    "no_fee_overseas": "No fee: job abroad",
     "genuine_offer": "Genuine offer letter",
 }
 

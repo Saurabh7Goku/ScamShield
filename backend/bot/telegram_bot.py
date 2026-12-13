@@ -26,7 +26,8 @@ WELCOME = (
     "Forward me the WhatsApp message, paste the email, or send a screenshot or the offer letter PDF. "
     "I'll tell you how risky it is, which lines are suspicious, and what to do next.\n\n"
     "/complaint gives a ready-to-file cybercrime complaint for the last offer you checked.\n"
-    "/reply gives a safe message to send back to the 'recruiter'."
+    "/reply gives a safe message to send back to the 'recruiter'.\n"
+    "/why explains how the score was worked out."
 )
 
 
@@ -36,6 +37,12 @@ def _e(s: str) -> str:
 
 def format_report(r: Report) -> str:
     lines = [f"{LEVEL_ICON[r.level]} <b>{_e(r.label)}</b> · risk <b>{r.score}/100</b>", f"<i>{_e(r.summary)}</i>"]
+
+    if r.scam_type:
+        st = r.scam_type
+        lines += ["", f"🧩 <b>Pattern: {_e(st['name'])}</b>",
+                  f"This message is at step {st['current_stage'] + 1} of {len(st['stages'])}: {_e(st['stages'][st['current_stage']])}",
+                  f"⏭ <b>Next they'll likely:</b> {_e(st['next_move'])}"]
 
     if r.indicators:
         lines += ["", "<b>Red flags</b>"]
@@ -56,8 +63,36 @@ def format_report(r: Report) -> str:
     if r.level != "low":
         lines += ["", "📞 Already paid or shared details? Call <b>1930</b> now or report at cybercrime.gov.in",
                   "Send /complaint for a ready-to-file complaint, or /reply for a safe reply to the sender."]
+    lines += ["", "Send /why to see how this score was worked out."]
     if not r.ai_used:
-        lines += ["", "<i>AI model offline: result from the 11 red-flag rules only.</i>"]
+        lines += ["", "<i>AI model offline: result from the red-flag rules only.</i>"]
+    return "\n".join(lines)[:MAX_MESSAGE]
+
+
+def format_why(r: Report) -> str:
+    """The explainable part: scam playbook, AI reasoning, genuine-looking signs and the score arithmetic."""
+    lines = [f"<b>Why {r.score}/100?</b>"]
+    if r.scam_type:
+        st = r.scam_type
+        lines += ["", f"<b>How a {_e(st['name'].lower())} unfolds</b>"]
+        for i, stage in enumerate(st["stages"]):
+            mark = "👉" if i == st["current_stage"] else ("✔️" if i < st["current_stage"] else "▫️")
+            lines.append(f"{mark} {i + 1}. {_e(stage)}")
+    if r.ai_reasoning:
+        lines += ["", "<b>How the AI reasoned</b>"] + [f"{n}. {_e(t)}" for n, t in enumerate(r.ai_reasoning, 1)]
+    if r.legit_signals:
+        lines += ["", "<b>Signs it's genuine</b>" if r.level == "low" else "<b>Why it might look convincing</b>"]
+        lines += [f"• {_e(t)}" for t in r.legit_signals]
+    b = r.breakdown
+    if b:
+        lines += ["", "<b>Score arithmetic</b>"] + [f"+{p.points}  {_e(p.title)}" for p in b.rule_points]
+        lines.append(f"Rules total: <b>{b.rule_score}</b>")
+        if b.ai_risk is not None:
+            lines.append(f"AI estimate: <b>{b.ai_risk}</b>")
+            lines.append(f"{round(b.rule_weight * 100)}% × {b.rule_score} + {round(b.ai_weight * 100)}% × {b.ai_risk} = {b.blended}")
+        if b.critical_floor is not None:
+            lines.append(f"Raised to {b.critical_floor} because of a critical red flag")
+        lines.append(f"<b>Final: {b.final}/100</b>")
     return "\n".join(lines)[:MAX_MESSAGE]
 
 
@@ -100,6 +135,10 @@ class ScamShieldBot:
 
         if text.startswith("/start") or text.startswith("/help"):
             self.api.send(chat, WELCOME)
+            return
+        if text.startswith("/why"):
+            r = self.last.get(chat)
+            self.api.send(chat, format_why(r) if r else "Send me an offer to check first.")
             return
         if text.startswith("/complaint") or text.startswith("/reply"):
             r = self.last.get(chat)

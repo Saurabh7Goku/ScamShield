@@ -44,9 +44,10 @@ def test_local_sends_json_schema(monkeypatch):
         return V.model_dump_json()
 
     monkeypatch.setattr(llm, "_local_chat", fake_chat)
-    assert llm._local_analyze("offer") == V
+    assert llm._local_analyze(llm._user_message("offer", "Today's date: 13 December 2026")) == V
     assert seen["response_format"]["type"] == "json_schema"
     assert "<offer>" in seen["messages"][1]["content"]
+    assert "<checked_facts>" in seen["messages"][1]["content"]
 
 
 def test_transcribe_bad_image_raises():

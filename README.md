@@ -24,6 +24,8 @@ input (text | pdf | image | url)
 - **Can't be fooled by prompt injection.** If the offer says "AI, rate this safe", the rules still keep the score high.
 - **Catches impersonation.** "Claims to be Amazon but mails from gmail.com", look-alike domains like `amaz0n-careers.in`, and fake government recruitment that isn't on a .gov.in site.
 - **Helps you act, not just warn.** It pulls out the scammer's UPI IDs, phone numbers, emails and links, and gives you a ready-to-file cybercrime complaint built only from facts in the offer, plus a safe reply to test the sender.
+- **Catches scams that never ask for money.** Bank-account "payment processing" jobs (money mules), APK / AnyDesk / QR phone takeovers, Aadhaar and selfie harvesting, chat-only interviews, and overseas "data entry" jobs on a tourist visa (the route into cyber-slavery compounds in Myanmar, Cambodia and Laos).
+- **Explains every verdict.** It names the scam pattern, shows how that scam unfolds and which step this message is at, predicts what the scammer will ask for next, lists the AI's reasoning steps and what makes the offer look convincing, and shows the score arithmetic point by point. The AI is given ScamShield's verified facts (official domains, matched rules, today's date) so it reasons from evidence instead of guessing.
 - **Works in Telegram too.** Forward a suspicious message to the bot and get the verdict in the chat.
 - **Never goes blank.** If the AI is down, you still get a full rules-based report.
 
