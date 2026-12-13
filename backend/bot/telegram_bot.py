@@ -27,7 +27,9 @@ WELCOME = (
     "I'll tell you how risky it is, which lines are suspicious, and what to do next.\n\n"
     "/complaint gives a ready-to-file cybercrime complaint for the last offer you checked.\n"
     "/reply gives a safe message to send back to the 'recruiter'.\n"
-    "/why explains how the score was worked out."
+    "/why explains how the score was worked out.\n"
+    "/hindi sends the complaint and reply in Hindi (हिन्दी), /english switches back. "
+    "Offers written in Hindi get Hindi drafts automatically."
 )
 
 
@@ -62,7 +64,8 @@ def format_report(r: Report) -> str:
 
     if r.level != "low":
         lines += ["", "📞 Already paid or shared details? Call <b>1930</b> now or report at cybercrime.gov.in",
-                  "Send /complaint for a ready-to-file complaint, or /reply for a safe reply to the sender."]
+                  "Send /complaint for a ready-to-file complaint, or /reply for a safe reply to the sender."
+                  + (" (हिन्दी में मिलेगा; अंग्रेज़ी के लिए /english)" if r.lang == "hi" else " Send /hindi for Hindi.")]
     lines += ["", "Send /why to see how this score was worked out."]
     if not r.ai_used:
         lines += ["", "<i>AI model offline: result from the red-flag rules only.</i>"]
@@ -125,6 +128,7 @@ class ScamShieldBot:
     def __init__(self, api):
         self.api = api
         self.last: dict[int, Report] = {}
+        self.lang: dict[int, str] = {}  # per-chat choice from /hindi or /english; unset = follow the offer's language
 
     def handle(self, update: dict) -> None:
         msg = update.get("message") or update.get("channel_post")
@@ -140,12 +144,23 @@ class ScamShieldBot:
             r = self.last.get(chat)
             self.api.send(chat, format_why(r) if r else "Send me an offer to check first.")
             return
+        if text.startswith("/hindi") or text.startswith("/english"):
+            hindi = text.startswith("/hindi")
+            self.lang[chat] = "hi" if hindi else "en"
+            self.api.send(chat, "ठीक है, अब शिकायत और जवाब हिन्दी में मिलेंगे। अंग्रेज़ी के लिए /english भेजें।" if hindi
+                          else "OK, drafts will be in English. Send /hindi for Hindi.")
+            return
         if text.startswith("/complaint") or text.startswith("/reply"):
             r = self.last.get(chat)
             if r is None:
                 self.api.send(chat, "Send me an offer to check first.")
             else:
-                self.api.send(chat, r.complaint if text.startswith("/complaint") else r.safe_reply, html_mode=False)
+                hindi = self.lang.get(chat, r.lang) == "hi"
+                if text.startswith("/complaint"):
+                    draft = r.complaint_hi if hindi else r.complaint
+                else:
+                    draft = r.safe_reply_hi if hindi else r.safe_reply
+                self.api.send(chat, draft, html_mode=False)
             return
 
         self.api.typing(chat)

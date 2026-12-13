@@ -1,6 +1,8 @@
 "use client";
 
 import { useState } from "react";
+import { LangToggle } from "@/components/LangToggle";
+import { useDraftLang } from "@/lib/lang";
 import type { Report } from "@/lib/types";
 
 function CopyButton({ text, label = "Copy" }: { text: string; label?: string }) {
@@ -65,13 +67,18 @@ type Draft = "complaint" | "reply";
 
 export function ActionKit({ report }: { report: Report }) {
   const [open, setOpen] = useState<Draft>("complaint");
+  const lang = useDraftLang(report.lang);
   if (report.level === "low") return null;
-  const text = open === "complaint" ? report.complaint : report.safe_reply;
+  const hi = lang === "hi";
+  const text = open === "complaint" ? (hi ? report.complaint_hi : report.complaint) : hi ? report.safe_reply_hi : report.safe_reply;
   return (
     <section aria-labelledby="kit-heading" className="rounded-lg bg-paper p-5">
-      <h2 id="kit-heading" className="text-lg font-bold">Ready-made messages</h2>
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <h2 id="kit-heading" className="text-lg font-bold">Ready-made messages</h2>
+        <LangToggle lang={lang} />
+      </div>
       <p className="mt-1 text-sm text-ink-soft">
-        Built only from what&rsquo;s in the offer. Fill in the [fill in] parts before you send.
+        Built only from what&rsquo;s in the offer. Fill in the {hi ? "[भरें]" : "[fill in]"} parts before you send.
       </p>
       <div role="tablist" aria-label="Choose a message" className="mt-4 flex gap-1 border-b border-desk-deep">
         {(
@@ -99,7 +106,7 @@ export function ActionKit({ report }: { report: Report }) {
           ? "Paste this into the complaint form on cybercrime.gov.in, or read it out when you call 1930."
           : "Send this if you want to test the sender. A real recruiter can answer it, but a scammer usually goes quiet."}
       </p>
-      <pre className="mt-3 max-h-80 overflow-auto whitespace-pre-wrap rounded-md bg-desk/40 p-4 font-letter text-sm leading-relaxed">
+      <pre lang={lang} className="mt-3 max-h-80 overflow-auto whitespace-pre-wrap rounded-md bg-desk/40 p-4 font-letter text-sm leading-relaxed">
         {text}
       </pre>
       <div className="mt-3 flex flex-wrap items-center gap-3">

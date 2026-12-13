@@ -26,6 +26,7 @@ input (text | pdf | image | url)
 - **Helps you act, not just warn.** It pulls out the scammer's UPI IDs, phone numbers, emails and links, and gives you a ready-to-file cybercrime complaint built only from facts in the offer, plus a safe reply to test the sender.
 - **Catches scams that never ask for money.** Bank-account "payment processing" jobs (money mules), APK / AnyDesk / QR phone takeovers, Aadhaar and selfie harvesting, chat-only interviews, and overseas "data entry" jobs on a tourist visa (the route into cyber-slavery compounds in Myanmar, Cambodia and Laos).
 - **Explains every verdict.** It names the scam pattern, shows how that scam unfolds and which step this message is at, predicts what the scammer will ask for next, lists the AI's reasoning steps and what makes the offer look convincing, and shows the score arithmetic point by point. The AI is given ScamShield's verified facts (official domains, matched rules, today's date) so it reasons from evidence instead of guessing.
+- **Speaks Hindi.** Offers written in Hindi are checked by the same red-flag rules, and the complaint, safe reply and WhatsApp warning come in Hindi automatically (switch with English / हिन्दी in the web app, or /hindi and /english in Telegram).
 - **Works in Telegram too.** Forward a suspicious message to the bot and get the verdict in the chat.
 - **Never goes blank.** If the AI is down, you still get a full rules-based report.
 

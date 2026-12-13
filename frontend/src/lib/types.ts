@@ -51,6 +51,10 @@ export interface Report {
   claimed_company: string | null;
   complaint: string;
   safe_reply: string;
+  complaint_hi: string;
+  safe_reply_hi: string;
+  warning_hi: string;
+  lang: "en" | "hi";
   score: number;
   level: "low" | "medium" | "high";
   label: string;

@@ -8,17 +8,25 @@ from app.models import Report
 FILL = "[fill in]"
 
 
-def _channel(report: Report) -> str:
+def channel_key(report: Report) -> str | None:
+    """Where the offer most likely arrived; None when we can't tell."""
     t = report.text.lower()
-    if "whatsapp" in t:
-        return "WhatsApp"
-    if "telegram" in t:
-        return "Telegram"
+    if "whatsapp" in t or "व्हाट्सएप" in t:
+        return "whatsapp"
+    if "telegram" in t or "टेलीग्राम" in t:
+        return "telegram"
     if report.input_type == "url":
-        return "Website"
+        return "website"
     if report.evidence.emails:
-        return "Email"
-    return FILL
+        return "email"
+    return None
+
+
+_CHANNEL = {"whatsapp": "WhatsApp", "telegram": "Telegram", "website": "Website", "email": "Email", None: FILL}
+
+
+def _channel(report: Report) -> str:
+    return _CHANNEL[channel_key(report)]
 
 
 def _lines(label: str, items: list[str]) -> str:

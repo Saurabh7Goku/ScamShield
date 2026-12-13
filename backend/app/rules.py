@@ -118,7 +118,26 @@ RULE_WEIGHTS.update({"impersonation": 25, "lookalike_domain": 30})
 RULE_TITLES: dict[str, str] = {r.id: r.title for r in RULES}
 CRITICAL_IDS = frozenset({"fee_demand", "payment_app", "task_scam", "lookalike_domain", "money_mule",
                           "device_takeover", "qr_receive", "tourist_visa_work"})
-_COMPILED = [(r, [re.compile(p, re.IGNORECASE) for p in r.patterns]) for r in RULES]
+# Offers written in Hindi (Devanagari). Kept apart from the English patterns so each list stays readable;
+# no \b here, because word boundaries are unreliable around Devanagari vowel signs.
+_FEE_HI = r"(फ़ीस|फीस|शुल्क|चार्ज)"
+HINDI_PATTERNS: dict[str, tuple[str, ...]] = {
+    "fee_demand": (rf"(रजिस्ट्रेशन|पंजीकरण|ज्वाइनिंग|जॉइनिंग|सिक्योरिटी|प्रोसेसिंग|ट्रेनिंग|किट|आवेदन)\s*{_FEE_HI}",
+                   rf"{_FEE_HI}\s*(जमा|भरें|भरना|भरनी|देनी|देना|दें|भेजें)", r"(रिफ़ंडेबल|रिफंडेबल|वापसी\s*योग्य)"),
+    "payment_app": (r"(यूपीआई|फ़ोनपे|फोनपे|पेटीएम|गूगल\s*पे)",),
+    "task_scam": (r"(लाइक|रिव्यू|रेटिंग|सब्सक्राइब).{0,40}(कमाएँ|कमाएं|कमाई|कमाओ|पैसे)",),
+    "money_mule": (r"(बैंक\s*खात|अकाउंट).{0,60}(किराए|किराये|इस्तेमाल|उपयोग|पेमेंट\s*(लेने|प्राप्त))",),
+    "device_takeover": (r"(एनीडेस्क|टीमव्यूअर|स्क्रीन\s*शेयर)",),
+    "tourist_visa_work": (r"(टूरिस्ट|पर्यटक)\s*वीज़?ा",),
+    "personal_data": (r"आधार", r"पैन\s*कार्ड", r"बैंक\s*(खाते|अकाउंट)\s*(की\s*|का\s*)?(जानकारी|विवरण|डिटेल|नंबर)", r"ओटीपी"),
+    "messaging_only": (r"(व्हाट्सएप|व्हाट्सऐप|टेलीग्राम)",),
+    "no_interview": (r"बिना\s*(किसी\s*)?(इंटरव्यू|साक्षात्कार)", r"(सीधा|सीधी|डायरेक्ट)\s*(चयन|भर्ती|जॉइनिंग)"),
+    "unrealistic_pay": (r"(रोज़|रोज|रोजाना|रोज़ाना|प्रतिदिन|हर\s*दिन).{0,30}(कमाएँ|कमाएं|कमाई|कमाओ|₹|रुपये)", r"घर\s*बैठे"),
+    "unsolicited": (r"(आपका|आपकी)\s*(रिज़्यूमे|रिज्यूमे|बायोडाटा|प्रोफ़ाइल|प्रोफाइल)\s*(शॉर्टलिस्ट|चयनित)",),
+    "urgency": (r"(तुरंत|फ़ौरन|फौरन|आज\s*ही)", r"\d+\s*घंटे\s*(के\s*)?(अंदर|भीतर)", r"सीमित\s*(सीटें|सीट|पद)"),
+    "guarantee": (r"(100\s*%|पक्की|गारंटीड)\s*(नौकरी|जॉब|प्लेसमेंट)", r"(नौकरी|जॉब)\s*(की\s*)?गारंटी"),
+}
+_COMPILED = [(r, [re.compile(p, re.IGNORECASE) for p in r.patterns + HINDI_PATTERNS.get(r.id, ())]) for r in RULES]
 
 
 def run_rules(text: str) -> list[Indicator]:

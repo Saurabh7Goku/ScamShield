@@ -1,5 +1,6 @@
 """One analysis path shared by the web API and the Telegram bot."""
 from app.actions import build_complaint, build_safe_reply
+from app.hindi import build_complaint_hi, build_safe_reply_hi, build_warning_hi, is_hindi
 from datetime import date
 
 from app.brands import FREE_MAIL, _find_brand, check_impersonation, claimed_company
@@ -51,4 +52,8 @@ def analyze_extracted(extracted: ExtractedInput, use_ai: bool = True) -> Report:
 
     report.complaint = build_complaint(report)
     report.safe_reply = build_safe_reply(report)
+    report.complaint_hi = build_complaint_hi(report)
+    report.safe_reply_hi = build_safe_reply_hi(report)
+    report.warning_hi = build_warning_hi(report)
+    report.lang = "hi" if is_hindi(report.text) else "en"
     return report

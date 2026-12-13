@@ -22,6 +22,7 @@ SAMPLES = {
     "subtle_scam": "Subtle scam (email)",
     "no_fee_mule": "No fee: bank-account job",
     "no_fee_overseas": "No fee: job abroad",
+    "hindi_whatsapp": "Hindi WhatsApp offer",
     "genuine_offer": "Genuine offer letter",
 }
 

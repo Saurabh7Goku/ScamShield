@@ -41,7 +41,7 @@ def test_long_text_flags_truncated(client):
 
 
 def test_samples_listed(client):
-    assert {s["id"] for s in client.get("/api/samples").json()} == {"obvious_scam", "subtle_scam", "no_fee_mule", "no_fee_overseas", "genuine_offer"}
+    assert {s["id"] for s in client.get("/api/samples").json()} == {"obvious_scam", "subtle_scam", "no_fee_mule", "no_fee_overseas", "hindi_whatsapp", "genuine_offer"}
 
 
 def test_report_has_evidence_and_actions(client):

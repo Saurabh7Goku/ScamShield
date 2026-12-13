@@ -16,4 +16,4 @@ export function warningText(r: Report): string {
   return lines.join("\n");
 }
 
-export const whatsappLink = (r: Report) => `https://wa.me/?text=${encodeURIComponent(warningText(r))}`;
+export const whatsappLink = (text: string) => `https://wa.me/?text=${encodeURIComponent(text)}`;

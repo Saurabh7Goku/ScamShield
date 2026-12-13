@@ -14,8 +14,8 @@
   --color-caution: #d9770b;
   --color-safe: #1f8a5b;
 
-  --font-sans: var(--font-archivo), system-ui, sans-serif;
-  --font-letter: var(--font-courier), "Courier New", monospace;
+  --font-sans: var(--font-archivo), var(--font-devanagari), system-ui, sans-serif;
+  --font-letter: var(--font-courier), "Courier New", var(--font-devanagari), monospace;
 }
 
 body {

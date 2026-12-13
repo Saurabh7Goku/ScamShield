@@ -76,6 +76,11 @@ class Report(BaseModel):
     claimed_company: str | None = None
     complaint: str = ""
     safe_reply: str = ""
+    # Hindi drafts, built from the same facts. `lang` is "hi" when the offer itself is written in Hindi.
+    complaint_hi: str = ""
+    safe_reply_hi: str = ""
+    warning_hi: str = ""
+    lang: Literal["en", "hi"] = "en"
     breakdown: ScoreBreakdown | None = None
     scam_type: dict | None = None        # app.scamtypes.ScamTypeResult as a dict
     ai_reasoning: list[str] = []

@@ -1,6 +1,8 @@
 "use client";
 
 import { useState } from "react";
+import { LangToggle } from "@/components/LangToggle";
+import { useDraftLang } from "@/lib/lang";
 import { useCountUp } from "@/lib/motion";
 import { warningText, whatsappLink } from "@/lib/share";
 import type { Indicator, Report, Severity } from "@/lib/types";
@@ -34,10 +36,12 @@ function RiskRuler({ score, level }: { score: number; level: Report["level"] }) 
 /** Share a warning with friends: the most useful thing a student can do after spotting a scam. */
 function WarnFriends({ report }: { report: Report }) {
   const [copied, setCopied] = useState(false);
+  const lang = useDraftLang(report.lang);
+  const text = lang === "hi" ? report.warning_hi : warningText(report);
   return (
     <div className="mt-5 flex flex-wrap items-center gap-2">
       <a
-        href={whatsappLink(report)}
+        href={whatsappLink(text)}
         target="_blank"
         rel="noreferrer"
         className="inline-flex items-center gap-2 rounded-md bg-[#1f8a5b] px-4 py-2 text-sm font-bold text-paper hover:bg-[#18724a]"
@@ -50,7 +54,7 @@ function WarnFriends({ report }: { report: Report }) {
       <button
         type="button"
         onClick={() =>
-          navigator.clipboard.writeText(warningText(report)).then(() => {
+          navigator.clipboard.writeText(text).then(() => {
             setCopied(true);
             setTimeout(() => setCopied(false), 1500);
           })
@@ -59,6 +63,7 @@ function WarnFriends({ report }: { report: Report }) {
       >
         {copied ? "Warning copied" : "Copy warning"}
       </button>
+      <LangToggle lang={lang} />
     </div>
   );
 }

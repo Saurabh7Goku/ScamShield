@@ -12,17 +12,32 @@ const MIN_FONT = 11.5; // px: the smallest the letter shrinks to when fitting it
 
 /** Split the offer into plain and highlighted pieces. Overlapping spans keep the first (most severe) one.
  *  Keys are character offsets, so marks that survive from the rules preview keep their DOM node (and don't re-animate). */
+/** The API counts characters the way Python does (one per code point), JavaScript strings count UTF-16 units,
+ *  so an emoji (two units) shifts every highlight after it. Map code-point offsets to string indexes. */
+function utf16Index(text: string): (cp: number) => number {
+  const map: number[] = [];
+  for (let i = 0; i < text.length; i++) {
+    map.push(i);
+    const c = text.charCodeAt(i);
+    if (c >= 0xd800 && c <= 0xdbff && i + 1 < text.length) i++; // high surrogate: skip its pair
+  }
+  map.push(text.length);
+  return (cp) => map[Math.min(cp, map.length - 1)];
+}
+
 function segments(text: string, indicators: Indicator[]): Segment[] {
+  const at = utf16Index(text);
   const spans = indicators
     .filter((i) => i.start !== null && i.end !== null && i.end! > i.start!)
-    .sort((a, b) => a.start! - b.start!);
+    .map((i) => ({ ind: i, start: at(i.start!), end: at(i.end!) }))
+    .sort((a, b) => a.start - b.start);
   const out: Segment[] = [];
   let cursor = 0;
   for (const s of spans) {
-    if (s.start! < cursor) continue;
-    if (s.start! > cursor) out.push({ key: `t${cursor}`, text: text.slice(cursor, s.start!) });
-    out.push({ key: `m${s.start}-${s.end}`, text: text.slice(s.start!, s.end!), mark: s });
-    cursor = s.end!;
+    if (s.start < cursor) continue;
+    if (s.start > cursor) out.push({ key: `t${cursor}`, text: text.slice(cursor, s.start) });
+    out.push({ key: `m${s.start}-${s.end}`, text: text.slice(s.start, s.end), mark: s.ind });
+    cursor = s.end;
   }
   if (cursor < text.length) out.push({ key: `t${cursor}`, text: text.slice(cursor) });
   return out;

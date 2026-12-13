@@ -92,3 +92,23 @@ def test_why_command_explains_score(monkeypatch):
     assert "Pattern:" in format_report(r)
     why = format_why(r)
     assert "Score arithmetic" in why and f"Final: {r.score}/100" in why and "👉" in why
+
+
+def test_hindi_command_switches_drafts():
+    api = FakeAPI()
+    bot = ScamShieldBot(api)
+    bot.handle(msg(SCAM))
+    bot.handle(msg("/hindi"))
+    bot.handle(msg("/reply"))
+    assert "नमस्ते" in api.sent[-1][1]
+    bot.handle(msg("/english"))
+    bot.handle(msg("/complaint"))
+    assert "Subject:" in api.sent[-1][1]
+
+
+def test_hindi_offer_gets_hindi_drafts_by_default():
+    api = FakeAPI()
+    bot = ScamShieldBot(api)
+    bot.handle(msg("बधाई हो! बिना इंटरव्यू चयन। 24 घंटे के अंदर ₹1,499 रजिस्ट्रेशन फीस यूपीआई से hr.pay@ybl पर जमा करें, आधार भेजें"))
+    bot.handle(msg("/complaint"))
+    assert "विषय:" in api.sent[-1][1] and "hr.pay@ybl" in api.sent[-1][1]
