@@ -270,10 +270,18 @@ export default function Dashboard() {
 
   useEffect(() => {
     let live = true;
-    getStats(days)
-      .then((s) => live && (setStats(s), setError(null)))
-      .catch((e: Error) => live && setError(e.message));
+    const load = () =>
+      getStats(days)
+        .then((s) => live && (setStats(s), setError(null)))
+        .catch((e: Error) => live && setError(e.message));
+    load();
+    // New checks (web or Telegram) show up when you come back to this tab, and every 30 seconds while it's open.
+    const onFocus = () => document.visibilityState === "visible" && load();
+    const timer = setInterval(onFocus, 30_000);
+    document.addEventListener("visibilitychange", onFocus);
     return () => {
+      clearInterval(timer);
+      document.removeEventListener("visibilitychange", onFocus);
       live = false;
     };
   }, [days]);
