@@ -112,3 +112,11 @@ def test_hindi_offer_gets_hindi_drafts_by_default():
     bot.handle(msg("बधाई हो! बिना इंटरव्यू चयन। 24 घंटे के अंदर ₹1,499 रजिस्ट्रेशन फीस यूपीआई से hr.pay@ybl पर जमा करें, आधार भेजें"))
     bot.handle(msg("/complaint"))
     assert "विषय:" in api.sent[-1][1] and "hr.pay@ybl" in api.sent[-1][1]
+
+
+def test_repeat_scammer_shown_in_chat():
+    api = FakeAPI()
+    bot = ScamShieldBot(api)
+    bot.handle(msg(SCAM))
+    bot.handle(msg("New opening! Pay Rs 500 kit fee to hr.pay@ybl today"))
+    assert "Seen before" in api.sent[-1][1] and "hr.pay@ybl" in api.sent[-1][1]

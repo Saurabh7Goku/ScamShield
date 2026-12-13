@@ -55,6 +55,7 @@ export interface Report {
   safe_reply_hi: string;
   warning_hi: string;
   lang: "en" | "hi";
+  seen_before: { kind: "upi" | "phone" | "email"; value: string; count: number; first_seen: string; last_seen: string }[];
   score: number;
   level: "low" | "medium" | "high";
   label: string;

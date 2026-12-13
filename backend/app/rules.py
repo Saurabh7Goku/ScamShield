@@ -114,10 +114,10 @@ RULES: tuple[Rule, ...] = (
 
 RULE_WEIGHTS: dict[str, int] = {r.id: r.weight for r in RULES}
 # Raised by app.brands (impersonation check), scored like any other rule.
-RULE_WEIGHTS.update({"impersonation": 25, "lookalike_domain": 30})
+RULE_WEIGHTS.update({"impersonation": 25, "lookalike_domain": 30, "known_scammer": 35})
 RULE_TITLES: dict[str, str] = {r.id: r.title for r in RULES}
 CRITICAL_IDS = frozenset({"fee_demand", "payment_app", "task_scam", "lookalike_domain", "money_mule",
-                          "device_takeover", "qr_receive", "tourist_visa_work"})
+                          "device_takeover", "qr_receive", "tourist_visa_work", "known_scammer"})
 # Offers written in Hindi (Devanagari). Kept apart from the English patterns so each list stays readable;
 # no \b here, because word boundaries are unreliable around Devanagari vowel signs.
 _FEE_HI = r"(फ़ीस|फीस|शुल्क|चार्ज)"

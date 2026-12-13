@@ -94,6 +94,20 @@ export function Verdict({ report, onFlag }: { report: Report; onFlag: (id: strin
             : "Checked by our red-flag rules and Claude AI."
           : "AI model offline: this result comes from the red-flag rules only."}
       </p>
+      {report.seen_before?.length > 0 && (
+        <div className="mt-5 rounded-md border-l-4 border-stamp bg-stamp/5 p-3 text-sm">
+          <p className="font-bold">Seen before on this device: likely the same scammer with a new message</p>
+          <ul className="mt-1 space-y-0.5">
+            {report.seen_before.map((s) => (
+              <li key={s.kind + s.value}>
+                <span className="font-letter">{s.value}</span> was in {s.count} earlier likely-scam check{s.count > 1 ? "s" : ""}{" "}
+                (first {new Date(s.first_seen).toLocaleDateString("en-IN", { day: "numeric", month: "short" })})
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
+
       {report.level !== "low" && <WarnFriends report={report} />}
 
       {flags.length > 0 && (

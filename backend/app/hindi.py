@@ -62,6 +62,8 @@ def is_hindi(text: str) -> bool:
 
 
 def indicator_title_hi(report: Report, ind_id: str, title: str) -> str:
+    if ind_id == "known_scammer":
+        return f"{title.split(' was flagged')[0]} पहले भी स्कैम वाले ऑफ़र में मिल चुका है"
     if ind_id in RULE_TITLES_HI:
         return RULE_TITLES_HI[ind_id]
     company = report.claimed_company

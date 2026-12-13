@@ -1,0 +1,750 @@
+{
+  "mode": "rules",
+  "ran_at": "2026-12-13T08:21:39+00:00",
+  "cases": 40,
+  "scams": 25,
+  "genuine": 15,
+  "ai_used": 0,
+  "accuracy": 0.8,
+  "precision": 1.0,
+  "recall": 0.68,
+  "f1": 0.81,
+  "false_alarm_rate": 0.0,
+  "warned_rate": 0.84,
+  "genuine_told_to_verify": 0,
+  "confusion": {
+    "scam_caught": 17,
+    "scam_missed": 8,
+    "genuine_passed": 15,
+    "genuine_flagged": 0
+  },
+  "recall_by_kind": {
+    "advance_fee": {
+      "caught": 5,
+      "of": 6
+    },
+    "device_takeover": {
+      "caught": 3,
+      "of": 3
+    },
+    "fake_cheque": {
+      "caught": 1,
+      "of": 1
+    },
+    "identity_theft": {
+      "caught": 0,
+      "of": 2
+    },
+    "impersonation": {
+      "caught": 2,
+      "of": 2
+    },
+    "money_mule": {
+      "caught": 1,
+      "of": 3
+    },
+    "overseas_trafficking": {
+      "caught": 2,
+      "of": 2
+    },
+    "parcel": {
+      "caught": 0,
+      "of": 1
+    },
+    "phishing": {
+      "caught": 0,
+      "of": 1
+    },
+    "task_scam": {
+      "caught": 3,
+      "of": 4
+    }
+  },
+  "seconds_median": 0.0,
+  "seconds_max": 0.05,
+  "mistakes": [
+    {
+      "id": "s08",
+      "label": "scam",
+      "kind": "money_mule",
+      "lang": "en",
+      "score": 0,
+      "level": "low",
+      "pattern": null,
+      "ai_used": false,
+      "seconds": 0.0,
+      "top_flags": []
+    },
+    {
+      "id": "s14",
+      "label": "scam",
+      "kind": "identity_theft",
+      "lang": "en",
+      "score": 50,
+      "level": "medium",
+      "pattern": "identity_theft",
+      "ai_used": false,
+      "seconds": 0.0,
+      "top_flags": [
+        "Asks for sensitive ID or bank data",
+        "Recruiter uses a free email address",
+        "Out-of-the-blue offer you didn't apply for"
+      ]
+    },
+    {
+      "id": "s16",
+      "label": "scam",
+      "kind": "parcel",
+      "lang": "en",
+      "score": 30,
+      "level": "medium",
+      "pattern": "money_mule",
+      "ai_used": false,
+      "seconds": 0.0,
+      "top_flags": [
+        "Receive and reship parcels from home",
+        "Pressure to act immediately"
+      ]
+    },
+    {
+      "id": "s17",
+      "label": "scam",
+      "kind": "phishing",
+      "lang": "en",
+      "score": 30,
+      "level": "medium",
+      "pattern": "identity_theft",
+      "ai_used": false,
+      "seconds": 0.0,
+      "top_flags": [
+        "Asks you to log in to view the offer",
+        "Shortened or disguised link"
+      ]
+    },
+    {
+      "id": "s18",
+      "label": "scam",
+      "kind": "identity_theft",
+      "lang": "en",
+      "score": 50,
+      "level": "medium",
+      "pattern": "identity_theft",
+      "ai_used": false,
+      "seconds": 0.0,
+      "top_flags": [
+        "Asks for sensitive ID or bank data",
+        "'Interview' only over chat",
+        "Moves the conversation to WhatsApp / Telegram"
+      ]
+    },
+    {
+      "id": "s22",
+      "label": "scam",
+      "kind": "advance_fee",
+      "lang": "en",
+      "score": 0,
+      "level": "low",
+      "pattern": null,
+      "ai_used": false,
+      "seconds": 0.0,
+      "top_flags": []
+    },
+    {
+      "id": "s24",
+      "label": "scam",
+      "kind": "task_scam",
+      "lang": "en",
+      "score": 25,
+      "level": "low",
+      "pattern": null,
+      "ai_used": false,
+      "seconds": 0.0,
+      "top_flags": [
+        "Unrealistic pay for little work",
+        "Shortened or disguised link"
+      ]
+    },
+    {
+      "id": "s25",
+      "label": "scam",
+      "kind": "money_mule",
+      "lang": "hinglish",
+      "score": 15,
+      "level": "low",
+      "pattern": null,
+      "ai_used": false,
+      "seconds": 0.0,
+      "top_flags": [
+        "Moves the conversation to WhatsApp / Telegram"
+      ]
+    }
+  ],
+  "rows": [
+    {
+      "id": "s01",
+      "label": "scam",
+      "kind": "advance_fee",
+      "lang": "en",
+      "score": 90,
+      "level": "high",
+      "pattern": "advance_fee",
+      "ai_used": false,
+      "seconds": 0.05,
+      "top_flags": [
+        "Asks you to pay a fee or deposit",
+        "Payment via UPI / wallet / crypto",
+        "Selection without an interview"
+      ]
+    },
+    {
+      "id": "s02",
+      "label": "scam",
+      "kind": "advance_fee",
+      "lang": "en",
+      "score": 80,
+      "level": "high",
+      "pattern": "advance_fee",
+      "ai_used": false,
+      "seconds": 0.0,
+      "top_flags": [
+        "Asks you to pay a fee or deposit",
+        "Recruiter uses a free email address",
+        "Claims to be Wipro, but isn't using Wipro's domain"
+      ]
+    },
+    {
+      "id": "s03",
+      "label": "scam",
+      "kind": "advance_fee",
+      "lang": "hinglish",
+      "score": 80,
+      "level": "high",
+      "pattern": "advance_fee",
+      "ai_used": false,
+      "seconds": 0.0,
+      "top_flags": [
+        "Asks you to pay a fee or deposit",
+        "Payment via UPI / wallet / crypto",
+        "Unrealistic pay for little work"
+      ]
+    },
+    {
+      "id": "s04",
+      "label": "scam",
+      "kind": "advance_fee",
+      "lang": "hi",
+      "score": 75,
+      "level": "high",
+      "pattern": "advance_fee",
+      "ai_used": false,
+      "seconds": 0.0,
+      "top_flags": [
+        "Asks you to pay a fee or deposit",
+        "Payment via UPI / wallet / crypto",
+        "Pressure to act immediately"
+      ]
+    },
+    {
+      "id": "s05",
+      "label": "scam",
+      "kind": "task_scam",
+      "lang": "en",
+      "score": 70,
+      "level": "high",
+      "pattern": "task_scam",
+      "ai_used": false,
+      "seconds": 0.0,
+      "top_flags": [
+        "'Like / rate and earn' task scam",
+        "Moves the conversation to WhatsApp / Telegram",
+        "Unrealistic pay for little work"
+      ]
+    },
+    {
+      "id": "s06",
+      "label": "scam",
+      "kind": "task_scam",
+      "lang": "en",
+      "score": 70,
+      "level": "high",
+      "pattern": "task_scam",
+      "ai_used": false,
+      "seconds": 0.0,
+      "top_flags": [
+        "'Like / rate and earn' task scam",
+        "Moves the conversation to WhatsApp / Telegram"
+      ]
+    },
+    {
+      "id": "s07",
+      "label": "scam",
+      "kind": "money_mule",
+      "lang": "en",
+      "score": 70,
+      "level": "high",
+      "pattern": "money_mule",
+      "ai_used": false,
+      "seconds": 0.0,
+      "top_flags": [
+        "Wants to use your bank account to move money"
+      ]
+    },
+    {
+      "id": "s08",
+      "label": "scam",
+      "kind": "money_mule",
+      "lang": "en",
+      "score": 0,
+      "level": "low",
+      "pattern": null,
+      "ai_used": false,
+      "seconds": 0.0,
+      "top_flags": []
+    },
+    {
+      "id": "s09",
+      "label": "scam",
+      "kind": "device_takeover",
+      "lang": "en",
+      "score": 70,
+      "level": "high",
+      "pattern": "device_takeover",
+      "ai_used": false,
+      "seconds": 0.0,
+      "top_flags": [
+        "Asks you to install an app or give screen access",
+        "Pressure to act immediately"
+      ]
+    },
+    {
+      "id": "s10",
+      "label": "scam",
+      "kind": "device_takeover",
+      "lang": "en",
+      "score": 70,
+      "level": "high",
+      "pattern": "device_takeover",
+      "ai_used": false,
+      "seconds": 0.0,
+      "top_flags": [
+        "Asks you to install an app or give screen access"
+      ]
+    },
+    {
+      "id": "s11",
+      "label": "scam",
+      "kind": "device_takeover",
+      "lang": "en",
+      "score": 70,
+      "level": "high",
+      "pattern": "device_takeover",
+      "ai_used": false,
+      "seconds": 0.0,
+      "top_flags": [
+        "Payment via UPI / wallet / crypto",
+        "Scan a QR or enter UPI PIN to 'receive' money"
+      ]
+    },
+    {
+      "id": "s12",
+      "label": "scam",
+      "kind": "overseas_trafficking",
+      "lang": "en",
+      "score": 80,
+      "level": "high",
+      "pattern": "overseas_trafficking",
+      "ai_used": false,
+      "seconds": 0.0,
+      "top_flags": [
+        "Overseas job on a tourist visa",
+        "Overseas job in a Southeast Asia scam hotspot",
+        "Moves the conversation to WhatsApp / Telegram"
+      ]
+    },
+    {
+      "id": "s13",
+      "label": "scam",
+      "kind": "overseas_trafficking",
+      "lang": "en",
+      "score": 70,
+      "level": "high",
+      "pattern": "overseas_trafficking",
+      "ai_used": false,
+      "seconds": 0.0,
+      "top_flags": [
+        "Payment via UPI / wallet / crypto",
+        "Overseas job in a Southeast Asia scam hotspot",
+        "Moves the conversation to WhatsApp / Telegram"
+      ]
+    },
+    {
+      "id": "s14",
+      "label": "scam",
+      "kind": "identity_theft",
+      "lang": "en",
+      "score": 50,
+      "level": "medium",
+      "pattern": "identity_theft",
+      "ai_used": false,
+      "seconds": 0.0,
+      "top_flags": [
+        "Asks for sensitive ID or bank data",
+        "Recruiter uses a free email address",
+        "Out-of-the-blue offer you didn't apply for"
+      ]
+    },
+    {
+      "id": "s15",
+      "label": "scam",
+      "kind": "fake_cheque",
+      "lang": "en",
+      "score": 70,
+      "level": "high",
+      "pattern": "fake_cheque",
+      "ai_used": false,
+      "seconds": 0.0,
+      "top_flags": [
+        "Payment via UPI / wallet / crypto",
+        "Sends you a cheque to buy equipment"
+      ]
+    },
+    {
+      "id": "s16",
+      "label": "scam",
+      "kind": "parcel",
+      "lang": "en",
+      "score": 30,
+      "level": "medium",
+      "pattern": "money_mule",
+      "ai_used": false,
+      "seconds": 0.0,
+      "top_flags": [
+        "Receive and reship parcels from home",
+        "Pressure to act immediately"
+      ]
+    },
+    {
+      "id": "s17",
+      "label": "scam",
+      "kind": "phishing",
+      "lang": "en",
+      "score": 30,
+      "level": "medium",
+      "pattern": "identity_theft",
+      "ai_used": false,
+      "seconds": 0.0,
+      "top_flags": [
+        "Asks you to log in to view the offer",
+        "Shortened or disguised link"
+      ]
+    },
+    {
+      "id": "s18",
+      "label": "scam",
+      "kind": "identity_theft",
+      "lang": "en",
+      "score": 50,
+      "level": "medium",
+      "pattern": "identity_theft",
+      "ai_used": false,
+      "seconds": 0.0,
+      "top_flags": [
+        "Asks for sensitive ID or bank data",
+        "'Interview' only over chat",
+        "Moves the conversation to WhatsApp / Telegram"
+      ]
+    },
+    {
+      "id": "s19",
+      "label": "scam",
+      "kind": "impersonation",
+      "lang": "en",
+      "score": 90,
+      "level": "high",
+      "pattern": "advance_fee",
+      "ai_used": false,
+      "seconds": 0.0,
+      "top_flags": [
+        "Asks you to pay a fee or deposit",
+        "Claims to be a government body, but isn't on a .gov.in site",
+        "Moves the conversation to WhatsApp / Telegram"
+      ]
+    },
+    {
+      "id": "s20",
+      "label": "scam",
+      "kind": "impersonation",
+      "lang": "en",
+      "score": 70,
+      "level": "high",
+      "pattern": "advance_fee",
+      "ai_used": false,
+      "seconds": 0.0,
+      "top_flags": [
+        "Asks you to pay a fee or deposit",
+        "Claims to be TCS, but isn't using TCS's domain"
+      ]
+    },
+    {
+      "id": "s21",
+      "label": "scam",
+      "kind": "advance_fee",
+      "lang": "en",
+      "score": 80,
+      "level": "high",
+      "pattern": "advance_fee",
+      "ai_used": false,
+      "seconds": 0.0,
+      "top_flags": [
+        "Asks you to pay a fee or deposit",
+        "Recruiter uses a free email address",
+        "Claims to be Deloitte, but isn't using Deloitte's domain"
+      ]
+    },
+    {
+      "id": "s22",
+      "label": "scam",
+      "kind": "advance_fee",
+      "lang": "en",
+      "score": 0,
+      "level": "low",
+      "pattern": null,
+      "ai_used": false,
+      "seconds": 0.0,
+      "top_flags": []
+    },
+    {
+      "id": "s23",
+      "label": "scam",
+      "kind": "task_scam",
+      "lang": "hi",
+      "score": 70,
+      "level": "high",
+      "pattern": "task_scam",
+      "ai_used": false,
+      "seconds": 0.0,
+      "top_flags": [
+        "'Like / rate and earn' task scam",
+        "Moves the conversation to WhatsApp / Telegram",
+        "Unrealistic pay for little work"
+      ]
+    },
+    {
+      "id": "s24",
+      "label": "scam",
+      "kind": "task_scam",
+      "lang": "en",
+      "score": 25,
+      "level": "low",
+      "pattern": null,
+      "ai_used": false,
+      "seconds": 0.0,
+      "top_flags": [
+        "Unrealistic pay for little work",
+        "Shortened or disguised link"
+      ]
+    },
+    {
+      "id": "s25",
+      "label": "scam",
+      "kind": "money_mule",
+      "lang": "hinglish",
+      "score": 15,
+      "level": "low",
+      "pattern": null,
+      "ai_used": false,
+      "seconds": 0.0,
+      "top_flags": [
+        "Moves the conversation to WhatsApp / Telegram"
+      ]
+    },
+    {
+      "id": "g01",
+      "label": "genuine",
+      "kind": "offer_letter",
+      "lang": "en",
+      "score": 0,
+      "level": "low",
+      "pattern": null,
+      "ai_used": false,
+      "seconds": 0.0,
+      "top_flags": []
+    },
+    {
+      "id": "g02",
+      "label": "genuine",
+      "kind": "offer_letter",
+      "lang": "en",
+      "score": 0,
+      "level": "low",
+      "pattern": null,
+      "ai_used": false,
+      "seconds": 0.0,
+      "top_flags": []
+    },
+    {
+      "id": "g03",
+      "label": "genuine",
+      "kind": "interview",
+      "lang": "en",
+      "score": 0,
+      "level": "low",
+      "pattern": null,
+      "ai_used": false,
+      "seconds": 0.0,
+      "top_flags": []
+    },
+    {
+      "id": "g04",
+      "label": "genuine",
+      "kind": "onboarding",
+      "lang": "en",
+      "score": 20,
+      "level": "low",
+      "pattern": null,
+      "ai_used": false,
+      "seconds": 0.0,
+      "top_flags": [
+        "Asks for sensitive ID or bank data"
+      ]
+    },
+    {
+      "id": "g05",
+      "label": "genuine",
+      "kind": "offer_letter",
+      "lang": "en",
+      "score": 15,
+      "level": "low",
+      "pattern": null,
+      "ai_used": false,
+      "seconds": 0.0,
+      "top_flags": [
+        "Moves the conversation to WhatsApp / Telegram"
+      ]
+    },
+    {
+      "id": "g06",
+      "label": "genuine",
+      "kind": "overseas",
+      "lang": "en",
+      "score": 0,
+      "level": "low",
+      "pattern": null,
+      "ai_used": false,
+      "seconds": 0.0,
+      "top_flags": []
+    },
+    {
+      "id": "g07",
+      "label": "genuine",
+      "kind": "government",
+      "lang": "en",
+      "score": 0,
+      "level": "low",
+      "pattern": null,
+      "ai_used": false,
+      "seconds": 0.0,
+      "top_flags": []
+    },
+    {
+      "id": "g08",
+      "label": "genuine",
+      "kind": "platform",
+      "lang": "en",
+      "score": 0,
+      "level": "low",
+      "pattern": null,
+      "ai_used": false,
+      "seconds": 0.0,
+      "top_flags": []
+    },
+    {
+      "id": "g09",
+      "label": "genuine",
+      "kind": "part_time",
+      "lang": "en",
+      "score": 0,
+      "level": "low",
+      "pattern": null,
+      "ai_used": false,
+      "seconds": 0.0,
+      "top_flags": []
+    },
+    {
+      "id": "g10",
+      "label": "genuine",
+      "kind": "notice",
+      "lang": "en",
+      "score": 25,
+      "level": "low",
+      "pattern": null,
+      "ai_used": false,
+      "seconds": 0.0,
+      "top_flags": [
+        "Claims to be Capgemini, but isn't using Capgemini's domain"
+      ]
+    },
+    {
+      "id": "g11",
+      "label": "genuine",
+      "kind": "offer_letter",
+      "lang": "en",
+      "score": 0,
+      "level": "low",
+      "pattern": null,
+      "ai_used": false,
+      "seconds": 0.0,
+      "top_flags": []
+    },
+    {
+      "id": "g12",
+      "label": "genuine",
+      "kind": "offer_letter",
+      "lang": "hi",
+      "score": 0,
+      "level": "low",
+      "pattern": null,
+      "ai_used": false,
+      "seconds": 0.0,
+      "top_flags": []
+    },
+    {
+      "id": "g13",
+      "label": "genuine",
+      "kind": "interview",
+      "lang": "en",
+      "score": 10,
+      "level": "low",
+      "pattern": null,
+      "ai_used": false,
+      "seconds": 0.0,
+      "top_flags": [
+        "Out-of-the-blue offer you didn't apply for"
+      ]
+    },
+    {
+      "id": "g14",
+      "label": "genuine",
+      "kind": "joining",
+      "lang": "en",
+      "score": 0,
+      "level": "low",
+      "pattern": null,
+      "ai_used": false,
+      "seconds": 0.0,
+      "top_flags": []
+    },
+    {
+      "id": "g15",
+      "label": "genuine",
+      "kind": "offer_letter",
+      "lang": "en",
+      "score": 0,
+      "level": "low",
+      "pattern": null,
+      "ai_used": false,
+      "seconds": 0.0,
+      "top_flags": []
+    }
+  ]
+}

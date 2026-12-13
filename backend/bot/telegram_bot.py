@@ -13,6 +13,7 @@ import time
 
 import httpx
 
+from app import stats
 from app.extract import ExtractionError, from_image, from_pdf, from_text
 from app.models import Report
 from app.pipeline import analyze_extracted
@@ -39,6 +40,11 @@ def _e(s: str) -> str:
 
 def format_report(r: Report) -> str:
     lines = [f"{LEVEL_ICON[r.level]} <b>{_e(r.label)}</b> · risk <b>{r.score}/100</b>", f"<i>{_e(r.summary)}</i>"]
+
+    for seen in r.seen_before[:3]:
+        n = seen["count"]
+        lines += ["", f"🔁 <b>Seen before:</b> <code>{_e(seen['value'])}</code> was in {n} earlier scam "
+                      f"check{'s' if n > 1 else ''}. Same scammer, new message."]
 
     if r.scam_type:
         st = r.scam_type
@@ -174,6 +180,10 @@ class ScamShieldBot:
             return
         report = analyze_extracted(extracted)
         self.last[chat] = report
+        try:
+            stats.record(report, "telegram")
+        except Exception:
+            log.exception("Could not record check statistics")
         self.api.send(chat, format_report(report))
 
     def _extract(self, msg: dict, text: str):

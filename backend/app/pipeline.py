@@ -12,6 +12,7 @@ from app.models import Indicator, Report
 from app.rules import run_rules
 from app.scamtypes import classify
 from app.scoring import MAX_AI_CHARS, build_report
+from app.stats import seen_before
 
 
 def checked_facts(text: str, ev: Evidence, hits: list[Indicator]) -> str:
@@ -30,11 +31,31 @@ def checked_facts(text: str, ev: Evidence, hits: list[Indicator]) -> str:
     return "\n".join(lines)
 
 
+_KIND_NAME = {"upi": "UPI ID", "phone": "Phone number", "email": "Email"}
+
+
+def _repeat_hits(text: str, repeats: list[dict]) -> list[Indicator]:
+    """One critical red flag for the most-seen repeat contact, highlighted where it appears in the offer."""
+    if not repeats:
+        return []
+    top = max(repeats, key=lambda r: r["count"])
+    n = top["count"]
+    at = text.lower().find(top["value"].lower())
+    return [Indicator(
+        id="known_scammer", severity="critical", source="rule", evidence=top["value"],
+        title=f"{_KIND_NAME[top['kind']]} {top['value']} was flagged in {n} earlier check{'s' if n > 1 else ''}",
+        explanation=(f"Offers checked on this device before were rated likely scams and contained {top['value']}. "
+                     "Scammers reuse the same UPI IDs, numbers and emails across many fake offers."),
+        start=at if at >= 0 else None, end=at + len(top["value"]) if at >= 0 else None)]
+
+
 def analyze_extracted(extracted: ExtractedInput, use_ai: bool = True) -> Report:
     """use_ai=False gives an instant rules-only preview (the web app shows it while the AI is still reading)."""
     full = extracted.text
     evidence = extract_evidence(full)
     hits = run_rules(full) + check_impersonation(full, evidence)
+    repeats = seen_before(evidence)
+    hits += _repeat_hits(full, repeats)
     truncated = len(full) > MAX_AI_CHARS
     result = analyze_text(full[:MAX_AI_CHARS], checked_facts(full, evidence, hits)) if use_ai else None
     verdict, provider = result if result else (None, None)
@@ -56,4 +77,5 @@ def analyze_extracted(extracted: ExtractedInput, use_ai: bool = True) -> Report:
     report.safe_reply_hi = build_safe_reply_hi(report)
     report.warning_hi = build_warning_hi(report)
     report.lang = "hi" if is_hindi(report.text) else "en"
+    report.seen_before = repeats
     return report

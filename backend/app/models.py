@@ -81,6 +81,8 @@ class Report(BaseModel):
     safe_reply_hi: str = ""
     warning_hi: str = ""
     lang: Literal["en", "hi"] = "en"
+    # Scammer contacts in this offer that earlier likely-scam checks on this device already contained.
+    seen_before: list[dict] = []
     breakdown: ScoreBreakdown | None = None
     scam_type: dict | None = None        # app.scamtypes.ScamTypeResult as a dict
     ai_reasoning: list[str] = []

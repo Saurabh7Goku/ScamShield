@@ -394,7 +394,8 @@ export default function Story() {
       <footer className="st-foot">
         <p>
           Built at HackInnovate 2026 for problem 3.1, the fake job and internship detector.{" "}
-          <Link href="/check" className="underline underline-offset-4">Open the checker</Link>
+          <Link href="/check" className="underline underline-offset-4">Open the checker</Link>{" "}or the{" "}
+          <Link href="/dashboard" className="underline underline-offset-4">placement cell dashboard</Link>.
         </p>
       </footer>
     </div>
