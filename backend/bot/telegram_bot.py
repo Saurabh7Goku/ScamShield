@@ -157,7 +157,19 @@ def main() -> None:
     load_env_file(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), ".env"))
     token = os.environ.get("TELEGRAM_BOT_TOKEN")
     if not token:
-        raise SystemExit("Set TELEGRAM_BOT_TOKEN (create a bot with @BotFather in Telegram).")
+        raise SystemExit("Set TELEGRAM_BOT_TOKEN in backend/.env (create a bot with @BotFather in Telegram).")
+
+    class _Redact(logging.Filter):  # error messages can contain the Bot API URL, which embeds the token
+        def filter(self, record: logging.LogRecord) -> bool:
+            record.msg = str(record.getMessage()).replace(token, "<token>")
+            record.args = ()
+            if record.exc_info and record.exc_info[1] is not None:
+                record.exc_text = logging.Formatter().formatException(record.exc_info).replace(token, "<token>")
+                record.exc_info = None
+            return True
+
+    for h in logging.getLogger().handlers:
+        h.addFilter(_Redact())
     api = TelegramAPI(token)
     bot = ScamShieldBot(api)
     me = api.call("getMe")
