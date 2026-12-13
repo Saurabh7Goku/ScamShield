@@ -140,7 +140,7 @@ export function InputPanel({
         disabled={!ready || loading}
         className="mt-5 w-full rounded-md bg-ink px-5 py-3 font-semibold text-paper transition-opacity disabled:opacity-40"
       >
-        {loading ? "Checking 11 red flags and reading with AI…" : "Check this offer"}
+        {loading ? "Inspecting…" : "Check this offer"}
       </button>
     </form>
   );

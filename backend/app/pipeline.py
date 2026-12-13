@@ -29,12 +29,13 @@ def checked_facts(text: str, ev: Evidence, hits: list[Indicator]) -> str:
     return "\n".join(lines)
 
 
-def analyze_extracted(extracted: ExtractedInput) -> Report:
+def analyze_extracted(extracted: ExtractedInput, use_ai: bool = True) -> Report:
+    """use_ai=False gives an instant rules-only preview (the web app shows it while the AI is still reading)."""
     full = extracted.text
     evidence = extract_evidence(full)
     hits = run_rules(full) + check_impersonation(full, evidence)
     truncated = len(full) > MAX_AI_CHARS
-    result = analyze_text(full[:MAX_AI_CHARS], checked_facts(full, evidence, hits))
+    result = analyze_text(full[:MAX_AI_CHARS], checked_facts(full, evidence, hits)) if use_ai else None
     verdict, provider = result if result else (None, None)
     report = build_report(full, extracted.input_type, hits, verdict, truncated, provider)
     report.evidence = evidence

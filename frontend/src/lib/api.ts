@@ -4,8 +4,10 @@ export const API_URL = process.env.NEXT_PUBLIC_API_URL ?? "http://127.0.0.1:8000
 
 export type AnalyzeInput = { text: string } | { url: string } | { file: File };
 
-export async function analyze(input: AnalyzeInput): Promise<Report> {
+/** ai=false returns an instant rules-only preview; the full check adds the AI model's reading. */
+export async function analyze(input: AnalyzeInput, ai = true): Promise<Report> {
   const body = new FormData();
+  body.set("ai", String(ai));
   if ("text" in input) body.set("text", input.text);
   if ("url" in input) body.set("url", input.url);
   if ("file" in input) body.set("file", input.file);

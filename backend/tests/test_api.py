@@ -65,3 +65,11 @@ def test_samples_rules_only(client, sid, check):
     text = next(s["text"] for s in client.get("/api/samples").json() if s["id"] == sid)
     r = client.post("/api/analyze", data={"text": text}).json()
     assert check(r), r
+
+
+def test_rules_only_preview_skips_ai(monkeypatch, client):
+    from app import pipeline
+    called = []
+    monkeypatch.setattr(pipeline, "analyze_text", lambda t, facts="": called.append(1))
+    r = client.post("/api/analyze", data={"text": "Pay registration fee of Rs 999 via UPI", "ai": "false"}).json()
+    assert called == [] and r["ai_used"] is False and r["level"] == "high"

@@ -30,7 +30,7 @@ body {
   letter-spacing: -0.02em;
 }
 
-/* Highlighter strokes: a slightly uneven band rather than a flat box. */
+/* Highlighter strokes: a slightly uneven band, drawn on left-to-right like a real marker. */
 .mark-critical,
 .mark-high,
 .mark-medium,
@@ -39,26 +39,177 @@ body {
   border-radius: 0.2em 0.5em 0.25em 0.45em;
   box-decoration-break: clone;
   -webkit-box-decoration-break: clone;
-  cursor: help;
+  background-color: transparent;
+  background-image: linear-gradient(var(--mk), var(--mk));
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
+  cursor: pointer;
+  transition: box-shadow 150ms ease;
 }
-.mark-critical { background: color-mix(in srgb, var(--color-marker-pink) 75%, transparent); }
-.mark-high { background: color-mix(in srgb, var(--color-marker-pink) 45%, transparent); }
-.mark-medium { background: color-mix(in srgb, var(--color-marker) 80%, transparent); }
-.mark-low { background: color-mix(in srgb, var(--color-marker) 45%, transparent); }
+.mark-critical { --mk: color-mix(in srgb, var(--color-marker-pink) 75%, transparent); }
+.mark-high { --mk: color-mix(in srgb, var(--color-marker-pink) 45%, transparent); }
+.mark-medium { --mk: color-mix(in srgb, var(--color-marker) 80%, transparent); }
+.mark-low { --mk: color-mix(in srgb, var(--color-marker) 45%, transparent); }
+.mark-critical:hover, .mark-high:hover, .mark-medium:hover, .mark-low:hover,
+mark.is-active { box-shadow: 0 0 0 2px var(--color-ink); }
 
-/* The one orchestrated moment: the verdict stamp lands on the sheet. */
-@keyframes stamp-in {
-  0% { opacity: 0; transform: rotate(-14deg) scale(1.8); }
-  60% { opacity: 1; transform: rotate(-9deg) scale(0.94); }
+@keyframes marker-draw {
+  from { background-size: 0% 100%; }
+  to { background-size: 100% 100%; }
+}
+.draw { animation: marker-draw 560ms cubic-bezier(0.65, 0.05, 0.3, 1) var(--d, 0ms) both; }
+
+/* Numbered pins tie each highlight to its card in the red-flag list. */
+.pin {
+  display: inline-grid;
+  place-items: center;
+  min-width: 1.35em;
+  height: 1.35em;
+  padding: 0 0.3em;
+  border-radius: 999px;
+  font-family: var(--font-sans);
+  font-size: 0.68em;
+  font-weight: 800;
+  line-height: 1;
+  color: var(--color-paper);
+  vertical-align: 0.55em;
+}
+.pin-critical { background: var(--color-stamp); }
+.pin-high { background: #e0475f; }
+.pin-medium { background: var(--color-caution); }
+.pin-low { background: #8a6d00; }
+@keyframes pin-pop {
+  0% { transform: scale(0); }
+  70% { transform: scale(1.25); }
+  100% { transform: scale(1); }
+}
+.pin-pop { animation: pin-pop 320ms cubic-bezier(0.3, 1.6, 0.5, 1) var(--d, 0ms) both; }
+
+/* The scanner: a red inspection beam sweeping the sheet while the check runs. */
+@keyframes scan {
+  0% { top: -12%; }
+  100% { top: 100%; }
+}
+.scanner {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 12%;
+  min-height: 60px;
+  background: linear-gradient(to bottom, transparent, color-mix(in srgb, var(--color-stamp) 9%, transparent) 80%, transparent);
+  animation: scan 2.2s cubic-bezier(0.45, 0, 0.55, 1) infinite alternate;
+}
+.scanner::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 18%;
+  height: 2px;
+  background: var(--color-stamp);
+  box-shadow: 0 0 12px 2px color-mix(in srgb, var(--color-stamp) 60%, transparent);
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+.spinner {
+  width: 0.8rem;
+  height: 0.8rem;
+  border-radius: 999px;
+  border: 2px solid rgb(255 255 255 / 0.25);
+  border-top-color: var(--color-marker);
+  animation: spin 700ms linear infinite;
+}
+.log { animation: log-in 260ms ease-out both; }
+@keyframes log-in {
+  from { opacity: 0; transform: translateY(-4px); }
+  to { opacity: 1; transform: none; }
+}
+
+/* The one orchestrated moment: the verdict stamp slams onto the sheet.
+   Worn-ink texture comes from an SVG noise mask; the sheet jolts as it lands. */
+@keyframes stamp-slam {
+  0% { opacity: 0; transform: rotate(-18deg) scale(2.6); filter: blur(8px); }
+  55% { opacity: 1; transform: rotate(-9deg) scale(0.9); filter: blur(0); }
+  72% { transform: rotate(-9deg) scale(1.05); }
   100% { opacity: 1; transform: rotate(-9deg) scale(1); }
 }
 .stamp {
-  animation: stamp-in 380ms cubic-bezier(0.2, 0.9, 0.3, 1.2) both;
   transform: rotate(-9deg);
   mix-blend-mode: multiply;
+  animation: stamp-slam 520ms cubic-bezier(0.2, 0.9, 0.3, 1) 150ms both;
+  -webkit-mask-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='2' seed='7'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -2.4 1.9'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  mask-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='2' seed='7'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -2.4 1.9'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
 }
+/* Ink spatter thrown out when the stamp lands. */
+.stamp-wrap::before {
+  content: "";
+  position: absolute;
+  inset: -28px -36px;
+  background:
+    radial-gradient(circle at 8% 30%, var(--color-ink-splat, rgb(200 16 46 / 0.55)) 0 3px, transparent 4px),
+    radial-gradient(circle at 94% 18%, rgb(200 16 46 / 0.45) 0 2px, transparent 3px),
+    radial-gradient(circle at 88% 86%, rgb(200 16 46 / 0.5) 0 4px, transparent 5px),
+    radial-gradient(circle at 14% 82%, rgb(200 16 46 / 0.35) 0 2px, transparent 3px),
+    radial-gradient(circle at 50% 4%, rgb(200 16 46 / 0.3) 0 1.5px, transparent 2.5px),
+    radial-gradient(circle at 99% 55%, rgb(200 16 46 / 0.4) 0 2.5px, transparent 3.5px);
+  mix-blend-mode: multiply;
+  animation: splat 400ms ease-out 400ms both;
+}
+@keyframes splat {
+  from { opacity: 0; transform: scale(0.6); }
+  to { opacity: 1; transform: scale(1); }
+}
+@keyframes thud {
+  0%, 100% { transform: none; }
+  25% { transform: translateY(4px) scale(0.996); }
+  55% { transform: translateY(-2px); }
+  80% { transform: translateY(1px); }
+}
+.sheet[data-stamped="true"] { animation: thud 380ms ease-out 400ms; }
+
+/* "Their next move" slip slides out from under the sheet after the stamp lands. */
+.slip {
+  position: relative;
+  background: #fff3b0;
+  rotate: -0.6deg;
+  box-shadow: 0 10px 22px -14px rgba(29, 36, 51, 0.55);
+  animation: slip-out 620ms cubic-bezier(0.2, 0.9, 0.25, 1.15) 1100ms both;
+}
+.slip::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 8px;
+  background: radial-gradient(circle at 6px 0, var(--color-desk) 3.5px, transparent 4px) 0 0 / 14px 8px repeat-x;
+}
+@keyframes slip-out {
+  from { transform: translateY(-105%); }
+  to { transform: translateY(0); }
+}
+
+/* Evidence pop-up from a highlight. */
+@keyframes pop {
+  from { opacity: 0; transform: translateY(-6px) scale(0.96); }
+  to { opacity: 1; transform: none; }
+}
+.popover { animation: pop 180ms cubic-bezier(0.2, 0.9, 0.3, 1.2) both; transform-origin: top left; }
+
+/* Score ruler fill. */
+.ruler-fill { transition: width 900ms cubic-bezier(0.2, 0.8, 0.2, 1); }
+
+/* Red-flag list: the card you jump to flashes once. */
+@keyframes flash {
+  0% { background: color-mix(in srgb, var(--color-marker) 55%, transparent); }
+  100% { background: transparent; }
+}
+.flash { animation: flash 1.2s ease-out; }
+
 @media (prefers-reduced-motion: reduce) {
-  .stamp { animation: none; }
+  .stamp, .stamp-wrap::before, .sheet[data-stamped="true"], .slip, .draw, .pin-pop, .popover, .log, .flash { animation: none; }
+  .scanner { animation: none; top: 40%; }
+  .spinner { animation-duration: 2s; }
+  .ruler-fill { transition: none; }
 }
 
 :focus-visible {

@@ -54,12 +54,12 @@ def _extract(text: str | None, url: str | None, file: UploadFile | None) -> Extr
 
 @app.post("/api/analyze", response_model=Report)
 def analyze(text: str | None = Form(None), url: str | None = Form(None),
-            file: UploadFile | None = File(None)) -> Report:
+            file: UploadFile | None = File(None), ai: bool = Form(True)) -> Report:
     try:
         extracted = _extract(text, url, file)
     except ExtractionError as e:
         raise HTTPException(status_code=400, detail=str(e)) from e
-    return analyze_extracted(extracted)
+    return analyze_extracted(extracted, use_ai=ai)
 
 
 @app.get("/api/samples")
