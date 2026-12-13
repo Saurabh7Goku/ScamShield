@@ -22,6 +22,9 @@ input (text | pdf | image | url)
 
 - **Runs offline and privately.** The AI is a local model on the laptop GPU, so offer letters never leave the machine.
 - **Can't be fooled by prompt injection.** If the offer says "AI, rate this safe", the rules still keep the score high.
+- **Catches impersonation.** "Claims to be Amazon but mails from gmail.com", look-alike domains like `amaz0n-careers.in`, and fake government recruitment that isn't on a .gov.in site.
+- **Helps you act, not just warn.** It pulls out the scammer's UPI IDs, phone numbers, emails and links, and gives you a ready-to-file cybercrime complaint built only from facts in the offer, plus a safe reply to test the sender.
+- **Works in Telegram too.** Forward a suspicious message to the bot and get the verdict in the chat.
 - **Never goes blank.** If the AI is down, you still get a full rules-based report.
 
 ## Run it (Windows, no Docker)
@@ -53,6 +56,16 @@ cd frontend
 npm install
 npm run dev
 ```
+
+**4. Telegram bot (optional).** First create a bot: in Telegram, message **@BotFather**, send `/newbot`, and copy the token it gives you. Never commit the token.
+
+```powershell
+cd backend
+$env:TELEGRAM_BOT_TOKEN = "<your token>"
+.venv\Scripts\python -m bot.telegram_bot
+```
+
+Once it's running, forward any suspicious message, screenshot or PDF to your bot. `/complaint` and `/reply` return the ready-made messages for the last offer you checked.
 
 **Optional Claude fallback:** run `ant auth login`, or set `ANTHROPIC_API_KEY`.
 

@@ -33,6 +33,19 @@ services:
     depends_on:
       - llm
 
+  # Telegram bot: start with `docker compose --profile bot up` and TELEGRAM_BOT_TOKEN set.
+  bot:
+    build: ./backend
+    command: ["python", "-m", "bot.telegram_bot"]
+    profiles: ["bot"]
+    environment:
+      TELEGRAM_BOT_TOKEN: ${TELEGRAM_BOT_TOKEN:-}
+      LOCAL_LLM_URL: http://llm:8080
+      LLM_PROVIDERS: local,claude
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+    depends_on:
+      - llm
+
   web:
     build:
       context: ./frontend

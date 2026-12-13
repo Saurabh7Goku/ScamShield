@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { ActionKit, ScammerDetails } from "@/components/ActionKit";
 import { InputPanel } from "@/components/InputPanel";
 import { OfferSheet } from "@/components/OfferSheet";
 import { NextSteps, Verdict } from "@/components/Verdict";
@@ -61,7 +62,13 @@ export default function Home() {
 
         <div className="space-y-6 lg:sticky lg:top-6">
           <OfferSheet report={report} loading={loading} />
-          {report && !loading && <NextSteps items={report.recommendations} />}
+          {report && !loading && (
+            <>
+              <NextSteps items={report.recommendations} />
+              <ScammerDetails report={report} />
+              <ActionKit report={report} />
+            </>
+          )}
         </div>
       </main>
 

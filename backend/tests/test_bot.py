@@ -1,0 +1,81 @@
+import pytest
+
+import app.pipeline as pipeline
+from bot.telegram_bot import ScamShieldBot, format_report
+
+
+class FakeAPI:
+    def __init__(self, files=None):
+        self.sent = []
+        self.files = files or {}
+
+    def send(self, chat_id, text, html_mode=True):
+        self.sent.append((chat_id, text, html_mode))
+
+    def typing(self, chat_id):
+        pass
+
+    def download(self, file_id):
+        return self.files[file_id]
+
+
+@pytest.fixture(autouse=True)
+def no_ai(monkeypatch):
+    monkeypatch.setattr(pipeline, "analyze_text", lambda t: None)
+
+
+def msg(text=None, **extra):
+    m = {"chat": {"id": 42}, **extra}
+    if text is not None:
+        m["text"] = text
+    return {"update_id": 1, "message": m}
+
+
+SCAM = "Amazon internship <urgent>! Pay Rs 999 registration fee to hr.pay@ybl. Mail amazon.jobs@gmail.com"
+
+
+def test_text_message_gets_verdict():
+    api = FakeAPI()
+    ScamShieldBot(api).handle(msg(SCAM))
+    chat, text, html_mode = api.sent[-1]
+    assert chat == 42 and html_mode and "Likely scam" in text and "<code>hr.pay@ybl</code>" in text
+
+
+def test_report_escapes_html():
+    api = FakeAPI()
+    bot = ScamShieldBot(api)
+    bot.handle(msg(SCAM))
+    assert "<urgent>" not in format_report(bot.last[42])
+
+
+def test_complaint_after_check():
+    api = FakeAPI()
+    bot = ScamShieldBot(api)
+    bot.handle(msg(SCAM))
+    bot.handle(msg("/complaint"))
+    _, text, html_mode = api.sent[-1]
+    assert "hr.pay@ybl" in text and html_mode is False
+
+
+def test_complaint_before_check():
+    api = FakeAPI()
+    ScamShieldBot(api).handle(msg("/complaint"))
+    assert "first" in api.sent[-1][1]
+
+
+def test_start_shows_welcome():
+    api = FakeAPI()
+    ScamShieldBot(api).handle(msg("/start"))
+    assert "ScamShield" in api.sent[-1][1]
+
+
+def test_unsupported_document_is_friendly():
+    api = FakeAPI(files={"f1": b"zip"})
+    ScamShieldBot(api).handle(msg(document={"file_id": "f1", "mime_type": "application/zip"}))
+    assert "PDF" in api.sent[-1][1]
+
+
+def test_sticker_only_message_is_friendly():
+    api = FakeAPI()
+    ScamShieldBot(api).handle(msg(sticker={"file_id": "x"}))
+    assert "screenshot" in api.sent[-1][1]

@@ -12,7 +12,20 @@ export interface Indicator {
   source: "rule" | "ai";
 }
 
+export interface Evidence {
+  upi_ids: string[];
+  phones: string[];
+  emails: string[];
+  links: string[];
+  domains: string[];
+  amounts: string[];
+}
+
 export interface Report {
+  evidence: Evidence;
+  claimed_company: string | null;
+  complaint: string;
+  safe_reply: string;
   score: number;
   level: "low" | "medium" | "high";
   label: string;

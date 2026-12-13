@@ -49,7 +49,7 @@ Details of the suspect
 {_lines("Phone number(s)", ev.phones)}
 {_lines("Email(s)", ev.emails)}
 {_lines("Website(s) / link(s)", ev.links)}
-{_lines("Amount(s) demanded", ev.amounts)}
+{_lines("Amount(s) mentioned in the offer", ev.amounts)}
 
 Money paid by me: {FILL} (write "none" if you did not pay)
 Transaction / UTR ID: {FILL}
