@@ -24,6 +24,8 @@ RULE_ADVICE = {
     "urgency": "Take your time — a real offer will still be there after you verify it.",
     "guarantee": "Treat any 'guaranteed job' promise as a red flag.",
     "short_link": "Don't open shortened links; type the company's official website yourself.",
+    "impersonation": "Contact the company yourself through its official website or LinkedIn page and ask if this offer is real.",
+    "lookalike_domain": "Don't enter any details on the look-alike website; it is not the real company.",
 }
 
 _SEVERITY_ORDER = {"critical": 0, "high": 1, "medium": 2, "low": 3}

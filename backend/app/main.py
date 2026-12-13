@@ -8,10 +8,9 @@ from fastapi import FastAPI, File, Form, HTTPException, UploadFile
 from fastapi.middleware.cors import CORSMiddleware
 
 from app.extract import ExtractedInput, ExtractionError, from_image, from_pdf, from_text, from_url
-from app.llm import LOCAL_LLM_URL, analyze_text
+from app.llm import LOCAL_LLM_URL
 from app.models import Report
-from app.rules import run_rules
-from app.scoring import MAX_AI_CHARS, build_report
+from app.pipeline import analyze_extracted
 
 logging.basicConfig(level=logging.INFO)
 
@@ -58,12 +57,7 @@ def analyze(text: str | None = Form(None), url: str | None = Form(None),
         extracted = _extract(text, url, file)
     except ExtractionError as e:
         raise HTTPException(status_code=400, detail=str(e)) from e
-    full = extracted.text
-    hits = run_rules(full)
-    truncated = len(full) > MAX_AI_CHARS
-    result = analyze_text(full[:MAX_AI_CHARS])
-    verdict, provider = result if result else (None, None)
-    return build_report(full, extracted.input_type, hits, verdict, truncated, provider)
+    return analyze_extracted(extracted)
 
 
 @app.get("/api/samples")

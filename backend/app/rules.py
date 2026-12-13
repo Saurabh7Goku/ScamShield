@@ -61,7 +61,9 @@ RULES: tuple[Rule, ...] = (
 )
 
 RULE_WEIGHTS: dict[str, int] = {r.id: r.weight for r in RULES}
-CRITICAL_IDS = frozenset({"fee_demand", "payment_app", "task_scam"})
+# Raised by app.brands (impersonation check), scored like any other rule.
+RULE_WEIGHTS.update({"impersonation": 25, "lookalike_domain": 30})
+CRITICAL_IDS = frozenset({"fee_demand", "payment_app", "task_scam", "lookalike_domain"})
 _COMPILED = [(r, [re.compile(p, re.IGNORECASE) for p in r.patterns]) for r in RULES]
 
 

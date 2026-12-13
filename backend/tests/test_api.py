@@ -2,11 +2,12 @@ import pytest
 from fastapi.testclient import TestClient
 
 import app.main as main
+import app.pipeline as pipeline
 
 
 @pytest.fixture(autouse=True)
 def no_ai(monkeypatch):
-    monkeypatch.setattr(main, "analyze_text", lambda t: None)
+    monkeypatch.setattr(pipeline, "analyze_text", lambda t: None)
 
 
 @pytest.fixture
@@ -41,6 +42,16 @@ def test_long_text_flags_truncated(client):
 
 def test_samples_listed(client):
     assert {s["id"] for s in client.get("/api/samples").json()} == {"obvious_scam", "subtle_scam", "genuine_offer"}
+
+
+def test_report_has_evidence_and_actions(client):
+    text = "Amazon internship! Pay Rs 999 fee to hr.pay@ybl. Mail amazon.jobs.hr@gmail.com, call 9876543210"
+    r = client.post("/api/analyze", data={"text": text}).json()
+    assert r["evidence"]["upi_ids"] == ["hr.pay@ybl"]
+    assert r["claimed_company"] == "Amazon"
+    assert "impersonation" in {i["id"] for i in r["indicators"]}
+    assert "hr.pay@ybl" in r["complaint"] and "9876543210" in r["complaint"]
+    assert "@amazon.com" in r["safe_reply"]
 
 
 @pytest.mark.parametrize("sid,check", [

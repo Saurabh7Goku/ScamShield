@@ -3,6 +3,8 @@ from typing import Literal
 
 from pydantic import BaseModel
 
+from app.evidence import Evidence
+
 Severity = Literal["critical", "high", "medium", "low"]
 InputType = Literal["text", "pdf", "image", "url"]
 
@@ -44,3 +46,7 @@ class Report(BaseModel):
     ai_used: bool
     ai_provider: str | None = None
     input_type: InputType
+    evidence: Evidence = Evidence()
+    claimed_company: str | None = None
+    complaint: str = ""
+    safe_reply: str = ""
